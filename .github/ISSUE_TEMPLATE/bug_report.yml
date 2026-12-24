@@ -1,0 +1,31 @@
+name: 运行问题 / Bug
+description: 报错、输出异常、页面问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: v1.2
+  - type: dropdown
+    id: os
+    attributes:
+      label: 系统
+      options: [Windows, macOS, Linux, 其他]
+    validations:
+      required: true
+  - type: textarea
+    id: cmd
+    attributes:
+      label: 运行的命令（请去掉真实生日，用虚构日期复现）
+      render: shell
+      placeholder: python scripts/free_report.py --birthday 2000-01-01 --time 00:30 --gender female --longitude 126.53 --region Harbin --out ./output
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / 期望是什么
+    validations:
+      required: true

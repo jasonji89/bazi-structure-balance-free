@@ -1,0 +1,44 @@
+name: 结果对照反馈
+description: 告诉我哪些年份对不上（请勿填写出生年月日时或真实姓名）
+title: "[反馈] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢对照！**请不要在 Issue 里写出生年月日时、真实姓名或联系方式。**
+        只需填匿名档案编号（`review.html` 顶部或 `footprint.json` 里的 `case_id`）与对不上的年份。
+  - type: input
+    id: case_id
+    attributes:
+      label: 档案编号 case_id（可选）
+      placeholder: 例如 c4002ec5ae5f
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: 整体对照结果
+      options:
+        - 大体吻合
+        - 部分吻合
+        - 基本不吻合
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 哪些年份对不上
+      description: 可以写：误标为大胆尝试、误标为小心求索、漏掉的高光年、漏掉的承压年
+      placeholder: 例如：2018 被标为大胆尝试，实际那年很差；2015 是明显高光年但清单里没有
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: v1.2
+  - type: textarea
+    id: note
+    attributes:
+      label: 其他想说的
+    validations:
+      required: false

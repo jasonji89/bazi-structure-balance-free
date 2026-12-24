@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>命局结构平衡对照 · c4002ec5ae5f</title>
+<style>
+:root{--bg:#0B1120;--card:#121C33;--card2:#182644;--line:#26365A;--txt:#E8EEF9;--muted:#93A6C8;
+--blue:#5AA9E6;--gold:#E9C46A;--green:#4CC9A0;--red:#E8837A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;padding:20px 14px 60px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px;color:var(--gold)}
+.sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 6px;color:var(--blue);border-left:3px solid var(--blue);padding-left:10px}
+.card h3{font-size:14px;margin:16px 0 8px;color:var(--gold)}
+.desc{color:var(--muted);font-size:13px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:14px}
+.box.hi{border-color:rgba(76,201,160,.45)}
+.box.lo{border-color:rgba(232,131,122,.45)}
+.box.mid{border-color:var(--line);background:rgba(255,255,255,.02)}
+.box .t{font-size:14px;font-weight:600;margin-bottom:8px}
+.box.hi .t{color:var(--green)} .box.lo .t{color:var(--red)} .box.mid .t{color:var(--muted)}
+.mid-bar{margin-top:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:10px 14px}
+.mid-bar summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.mid-bar .years{margin-top:10px}
+.mid-bar .y{color:var(--muted)}
+.years{display:flex;flex-wrap:wrap;gap:7px}
+.y{display:inline-block;padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.box.hi .y{color:#9BE8D0;border-color:rgba(76,201,160,.3)}
+.box.lo .y{color:#F2B4AE;border-color:rgba(232,131,122,.3)}
+.by-dy{margin-top:12px;font-size:12px;color:var(--muted)}
+.by-dy div{padding:3px 0;border-top:1px dashed var(--line)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+button{cursor:pointer;border:none;border-radius:8px;padding:12px 20px;font-size:15px;font-weight:600;transition:.15s}
+.btn-ok{background:var(--green);color:#06241C}
+.btn-no{background:var(--red);color:#2B0A08}
+.btn-mini{background:var(--blue);color:#07172B;padding:8px 14px;font-size:13px}
+button:hover{filter:brightness(1.12)}
+.hidden{display:none}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.03);cursor:pointer;user-select:none}
+.chip.on{background:rgba(90,169,230,.25);border-color:var(--blue);color:#CFE9FF}
+input[type=text],textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:9px 11px;font-size:13px;font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--gold);font-weight:600}
+.wave-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+@media(max-width:680px){.wave-grid{grid-template-columns:repeat(2,1fr)}}
+.wave{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:12px}
+.wave.up{border-color:rgba(76,201,160,.45)} .wave.dn{border-color:rgba(232,131,122,.45)}
+.wm{font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.wr{color:var(--muted);font-size:11px;margin:2px 0 5px;font-variant-numeric:tabular-nums}
+.wt{font-weight:600}.wave.up .wt{color:var(--green)}.wave.dn .wt{color:var(--red)}.wave.mid .wt{color:var(--muted)}
+.wb{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.wave-year{font-size:14px;color:var(--blue);font-weight:600;margin:16px 0 4px}
+.wave-tip{font-size:12px;color:var(--muted);margin:8px 0 18px}
+.tag-up{color:var(--green);font-weight:600}.tag-dn{color:var(--red);font-weight:600}.tag-flat{color:var(--muted)}
+.result{background:rgba(76,201,160,.12);border:1px solid var(--green);border-radius:9px;padding:14px;margin-top:14px}
+.result pre{white-space:pre-wrap;word-break:break-all;font-size:12px;color:var(--txt);background:rgba(0,0,0,.25);padding:10px;border-radius:6px;margin:10px 0 0}
+.foot{font-size:12px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>命局结构平衡对照表</h1>
+  <div class="sub">档案编号 <code>c4002ec5ae5f</code> · 版本 1.2-free · 生成于 2026-12-24 21:21:01</div>
+
+  <div class="card">
+    <h2>一、请对照你的真实经历</h2>
+    <p class="desc">下列年份由五行结构平衡度排序得出：<strong>大胆尝试</strong>＝同一步大运内平衡度最高的年份，
+    <strong>小心求索</strong>＝最低的年份，<strong>不急不躁</strong>＝其余年份（维持节奏、不主动加码也不急于收缩）。
+    只按记忆对照「明显顺 / 明显卡」即可，不必逐行细究；这不是吉凶断言，也不是命运结论。</p>
+    <div class="grid">
+      <div class="box hi"><div class="t">▲ 大胆尝试（5 个）</div><div class="years" id="hiYears"></div><div class="by-dy" id="hiByDy"></div></div>
+      <div class="box lo"><div class="t">▼ 小心求索（10 个）</div><div class="years" id="loYears"></div><div class="by-dy" id="loByDy"></div></div>
+    </div>
+    <details class="mid-bar"><summary>— 不急不躁（10 个，点开查看）</summary><div class="years" id="midYears"></div></details>
+    <div class="btns">
+      <button class="btn-ok" id="btnOk">✓ 整体正确</button>
+      <button class="btn-no" id="btnNo">✗ 有年份不对</button>
+    </div>
+    <div id="okPanel" class="hidden">
+      <div class="result"><strong>已记录：整体正确</strong>
+        <div class="foot">下面这份反馈可一键复制或下载，凭档案编号与足迹对账；出生资料不会随反馈发出。</div>
+        <div class="btns"><button class="btn-mini" id="copyOk">复制反馈</button><button class="btn-mini" id="dlOk">下载 JSON</button><button class="btn-mini" data-gowave>看看明年 12 个月波浪表 ↓</button></div>
+        <pre id="okJson"></pre></div>
+    </div>
+    <div id="noPanel" class="hidden">
+      <div class="card" style="background:var(--card2);margin:0">
+        <h3>指出不对的年份（你的修正会作为重新测算的依据）</h3>
+        <div class="field"><label>被列为「大胆尝试」但实际不是（点击年份选中，可多选）</label><div class="chips" id="hiChips"></div></div>
+        <div class="field"><label>被列为「小心求索」但实际不是（点击年份选中，可多选）</label><div class="chips" id="loChips"></div></div>
+        <div class="field"><label>漏掉的应「大胆尝试」年份（填公历年份，空格或逗号分隔，可留空）</label><input type="text" id="missHi" placeholder="例：1998 2003 2015"></div>
+        <div class="field"><label>漏掉的应「小心求索」年份（填公历年份，可留空）</label><input type="text" id="missLo" placeholder="例：2009 2012"></div>
+        <div class="field"><label>一句话补充（可选，不必写隐私细节）</label><textarea id="note" placeholder="例：那几年是学业跃升 / 回撤较大"></textarea></div>
+        <div class="btns"><button class="btn-mini" id="submitNo">生成纠错反馈</button></div>
+      </div>
+      <div id="noResult" class="hidden">
+        <div class="result"><strong>已记录：年份纠错</strong>
+          <div class="btns"><button class="btn-mini" id="copyNo">复制反馈</button><button class="btn-mini" id="dlNo">下载 JSON</button><button class="btn-mini" data-gowave>看看明年 12 个月波浪表 ↓</button></div>
+          <pre id="noJson"></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="waveSection">
+    <h2>二、明年 12 个月逐月波浪表：哪月大胆尝试、哪月小心求索</h2>
+    <p class="desc">完整列出明年 12 个节气月的相对档位（M1 寅月约从 2/4 立春起，公历区间为近似值、按节气交接日浮动约 ±1 天）。月份级为同公式外推，尚未经逐月回填校准，请当作节奏参考。免费版仅开放明年 12 个月，5 年 / 10 年逐月与完整分析见正式版。</p>
+    <div id="futureBody"></div>
+  </div>
+
+  <div class="card">
+    <h2>三、说明</h2>
+    <p class="desc">本页纯本地运行，零联网、零外部资源；出生资料不离开本机。反馈只包含档案编号与你主动勾选/填写的内容。
+    口径：三档为每步大运内的相对排序（同分并列全收），不是人生总分，也不预测具体事件或金额。</p>
+  </div>
+</div>
+<script>
+const D = {"case_id": "c4002ec5ae5f", "ts": "2026-12-24 21:21:01", "version": "1.2-free", "seal_sha256": "d4164b2e899fc9ea00757d56e1158f7448155b4b8fb3f1c8a099a83ab99e7498", "highlights": [{"year": 2006, "ganzhi": "丙戌", "dayun": "丁丑", "range": "2001–2010", "B": 0.9861}, {"year": 2009, "ganzhi": "己丑", "dayun": "丁丑", "range": "2001–2010", "B": 1.0047}, {"year": 2016, "ganzhi": "丙申", "dayun": "戊寅", "range": "2011–2020", "B": 0.834}, {"year": 2017, "ganzhi": "丁酉", "dayun": "戊寅", "range": "2011–2020", "B": 0.834}, {"year": 2018, "ganzhi": "戊戌", "dayun": "戊寅", "range": "2011–2020", "B": 0.9137}], "pressures": [{"year": 2004, "ganzhi": "甲申", "dayun": "丁丑", "range": "2001–2010", "B": 0.8499}, {"year": 2005, "ganzhi": "乙酉", "dayun": "丁丑", "range": "2001–2010", "B": 0.8499}, {"year": 2010, "ganzhi": "庚寅", "dayun": "丁丑", "range": "2001–2010", "B": 0.8443}, {"year": 2011, "ganzhi": "辛卯", "dayun": "戊寅", "range": "2011–2020", "B": 0.7658}, {"year": 2013, "ganzhi": "癸巳", "dayun": "戊寅", "range": "2011–2020", "B": 0.8136}, {"year": 2015, "ganzhi": "乙未", "dayun": "戊寅", "range": "2011–2020", "B": 0.8136}, {"year": 2020, "ganzhi": "庚子", "dayun": "戊寅", "range": "2011–2020", "B": 0.7658}, {"year": 2022, "ganzhi": "壬寅", "dayun": "己卯", "range": "2021–2030", "B": 0.7398}, {"year": 2023, "ganzhi": "癸卯", "dayun": "己卯", "range": "2021–2030", "B": 0.7398}, {"year": 2025, "ganzhi": "乙巳", "dayun": "己卯", "range": "2021–2030", "B": 0.8136}], "neutral": [{"year": 2001, "ganzhi": "辛巳", "dayun": "丁丑", "range": "2001–2010", "B": 0.925}, {"year": 2002, "ganzhi": "壬午", "dayun": "丁丑", "range": "2001–2010", "B": 0.9145}, {"year": 2003, "ganzhi": "癸未", "dayun": "丁丑", "range": "2001–2010", "B": 0.8951}, {"year": 2007, "ganzhi": "丁亥", "dayun": "丁丑", "range": "2001–2010", "B": 0.8817}, {"year": 2008, "ganzhi": "戊子", "dayun": "丁丑", "range": "2001–2010", "B": 0.8974}, {"year": 2012, "ganzhi": "壬辰", "dayun": "戊寅", "range": "2011–2020", "B": 0.8305}, {"year": 2014, "ganzhi": "甲午", "dayun": "戊寅", "range": "2011–2020", "B": 0.8305}, {"year": 2019, "ganzhi": "己亥", "dayun": "戊寅", "range": "2011–2020", "B": 0.8148}, {"year": 2021, "ganzhi": "辛丑", "dayun": "己卯", "range": "2021–2030", "B": 0.8591}, {"year": 2024, "ganzhi": "甲辰", "dayun": "己卯", "range": "2021–2030", "B": 0.8305}], "future": [{"year": 2027, "ganzhi": "丁未", "up": [{"month": 5, "ganzhi": "丙午", "B": 0.9563}, {"month": 6, "ganzhi": "丁未", "B": 0.9362}], "down": [{"month": 1, "ganzhi": "壬寅", "B": 0.7943}, {"month": 2, "ganzhi": "癸卯", "B": 0.7943}, {"month": 11, "ganzhi": "壬子", "B": 0.7943}, {"month": 10, "ganzhi": "辛亥", "B": 0.821}], "months": [{"month": 1, "ganzhi": "壬寅", "B": 0.7943, "tag": "小心求索", "range": "02-04~03-05"}, {"month": 2, "ganzhi": "癸卯", "B": 0.7943, "tag": "小心求索", "range": "03-06~04-04"}, {"month": 3, "ganzhi": "甲辰", "B": 0.8879, "tag": "不急不躁", "range": "04-05~05-05"}, {"month": 4, "ganzhi": "乙巳", "B": 0.8698, "tag": "不急不躁", "range": "05-06~06-05"}, {"month": 5, "ganzhi": "丙午", "B": 0.9563, "tag": "大胆尝试", "range": "06-06~07-06"}, {"month": 6, "ganzhi": "丁未", "B": 0.9362, "tag": "大胆尝试", "range": "07-07~08-07"}, {"month": 7, "ganzhi": "戊申", "B": 0.9064, "tag": "不急不躁", "range": "08-08~09-07"}, {"month": 8, "ganzhi": "己酉", "B": 0.9064, "tag": "不急不躁", "range": "09-08~10-07"}, {"month": 9, "ganzhi": "庚戌", "B": 0.9172, "tag": "不急不躁", "range": "10-08~11-06"}, {"month": 10, "ganzhi": "辛亥", "B": 0.821, "tag": "小心求索", "range": "11-07~12-06"}, {"month": 11, "ganzhi": "壬子", "B": 0.7943, "tag": "小心求索", "range": "12-07~次年01-05"}, {"month": 12, "ganzhi": "癸丑", "B": 0.8879, "tag": "不急不躁", "range": "次年01-06~02-03"}], "advice": "大胆尝试：反制资源回升、压力不增，关键动作可主动推进；小心求索：节奏放缓，先结算复盘再启动新动作"}]};
+const $ = id => document.getElementById(id);
+function renderYears(el, list){
+  el.innerHTML = list.map(x => '<span class="y">'+x.year+'</span>').join('');
+}
+function renderByDy(el, list, cls){
+  const g = {};
+  list.forEach(x => { (g[x.dayun+' '+x.range] = g[x.dayun+' '+x.range] || []).push(x.year); });
+  el.innerHTML = Object.keys(g).map(k => '<div><span class="'+cls+'">'+k+'</span>：'+g[k].join('、')+'</div>').join('');
+}
+renderYears($('hiYears'), D.highlights);
+renderYears($('loYears'), D.pressures);
+renderYears($('midYears'), D.neutral || []);
+renderByDy($('hiByDy'), D.highlights, 'tag-up');
+renderByDy($('loByDy'), D.pressures, 'tag-dn');
+const waveCls = { '大胆尝试':'up', '小心求索':'dn', '不急不躁':'mid' };
+const waveSym = { '大胆尝试':'▲', '小心求索':'▼', '不急不躁':'—' };
+$('futureBody').innerHTML = D.future.map(f =>
+  '<div class="wave-year">'+f.year+' '+f.ganzhi+' 年 · 12 个月波浪</div>'+
+  '<div class="wave-grid">' +
+  (f.months || []).map(m => '<div class="wave '+(waveCls[m.tag]||'mid')+'">'+
+    '<div class="wm">M'+m.month+' · '+m.ganzhi+'</div>'+
+    '<div class="wr">'+m.range+'</div>'+
+    '<div class="wt">'+waveSym[m.tag]+' '+m.tag+'</div>'+
+    '<div class="wb">B '+m.B.toFixed(4)+'</div></div>').join('') +
+  '</div><div class="wave-tip">'+f.advice+'</div>').join('');
+document.querySelectorAll('[data-gowave]').forEach(b => b.onclick = () =>
+  $('waveSection').scrollIntoView({behavior:'smooth', block:'start'}));
+
+function chips(el, list){
+  window['sel_'+el] = new Set();
+  $(el).innerHTML = list.map(x => '<span class="chip" data-y="'+x.year+'">'+x.year+'</span>').join('');
+  $(el).querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    c.classList.toggle('on');
+    const y = Number(c.dataset.y);
+    window['sel_'+el].has(y) ? window['sel_'+el].delete(y) : window['sel_'+el].add(y);
+  });
+}
+chips('hiChips', D.highlights);
+chips('loChips', D.pressures);
+
+function parseYears(s){
+  return (s||'').split(/[\s,，、;；]+/).map(x=>Number(x)).filter(x=>x>=1900&&x<=2100);
+}
+function download(obj, name){
+  const blob = new Blob([JSON.stringify(obj,null,1)], {type:'application/json;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+}
+function copy(text){
+  if(navigator.clipboard) navigator.clipboard.writeText(text);
+  else {const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();}
+}
+function baseFeedback(verdict){
+  return {case_id:D.case_id, created_at:D.ts, skill_version:D.version, verdict:verdict,
+          highlight_years:D.highlights.map(x=>x.year), pressure_years:D.pressures.map(x=>x.year),
+          privacy:'不含姓名、出生日期、出生地点或任何原始输入'};
+}
+const okObj = baseFeedback('correct');
+$('okJson').textContent = JSON.stringify(okObj,null,1);
+$('btnOk').onclick = () => { $('okPanel').classList.remove('hidden'); $('noPanel').classList.add('hidden'); };
+$('btnNo').onclick = () => { $('noPanel').classList.remove('hidden'); $('okPanel').classList.add('hidden'); };
+$('copyOk').onclick = () => copy(JSON.stringify(okObj,null,1));
+$('dlOk').onclick = () => download(okObj, 'feedback_'+D.case_id+'.json');
+$('submitNo').onclick = () => {
+  const o = baseFeedback('partial_or_wrong');
+  o.wrong_highlights = [...window['sel_hiChips']].sort((a,b)=>a-b);
+  o.wrong_pressures = [...window['sel_loChips']].sort((a,b)=>a-b);
+  o.missed_highlights = parseYears($('missHi').value);
+  o.missed_pressures = parseYears($('missLo').value);
+  o.note = $('note').value.trim();
+  $('noJson').textContent = JSON.stringify(o,null,1);
+  $('noResult').classList.remove('hidden');
+};
+$('copyNo').onclick = () => copy($('noJson').textContent);
+$('dlNo').onclick = () => download(JSON.parse($('noJson').textContent), 'feedback_'+D.case_id+'.json');
+</script>
+</body>
+</html>
